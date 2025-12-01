@@ -1,23 +1,5 @@
 <template>
   <div class="dashboard-container">
-    <!-- HEADER -->
-    <v-card elevation="0" class="header-card rounded-0">
-      <div class="pa-6">
-        <div class="d-flex align-center">
-          <v-icon size="36" color="black" class="mr-4">mdi-shield-account</v-icon>
-          <div>
-            <h1 class="text-h4 font-weight-light mb-1 text-black">EigenSecure Dashboard</h1>
-            <p class="text-body-1 text-black mb-0">Comprehensive security overview and system analytics</p>
-          </div>
-          <v-spacer></v-spacer>
-          <v-chip variant="flat" color="#0078D4" class="text-black">
-            <v-icon start icon="mdi-circle" size="12" color="success"></v-icon>
-            Live System
-          </v-chip>
-        </div>
-      </div>
-    </v-card>
-
     <!-- CONTENT -->
     <div class="content-wrapper pa-6">
 

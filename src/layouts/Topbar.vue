@@ -1,26 +1,30 @@
 <template>
   <v-app-bar flat height="64" class="portal-topbar">
+
     <!-- LEFT: HAMBURGER MENU & BRAND -->
     <div class="d-flex align-center">
       <v-btn 
         icon 
         variant="text" 
         @click="$emit('toggle-drawer')"
-        class="menu-btn mr-4"
+        class="menu-btn mr-0"
       >
-        <v-icon color="white" size="24" class="ml-3">mdi-menu</v-icon>
+        <v-icon color="white" size="25" class="ml-1">mdi-menu</v-icon>
       </v-btn>
-
-      <div class="brand-wrapper">
-        <v-avatar size="36" color="rgba(255, 255, 255, 0.1)" class="mr-5">
-          <v-icon size="20" color="white">mdi-shield-check</v-icon>
-        </v-avatar>
-        <div>
-          <div class="brand-title">EigenSecure</div>
-          <div class="brand-subtitle">Security Management Console</div>
-        </div>
-      </div>
     </div>
+  
+        <!--Logo-->
+    <div class="brand-wrapper">
+  <img 
+    :src="logo" 
+    alt="ISMS Logo" 
+    class="brand-logo" 
+  />
+</div>
+
+
+
+
 
     <v-spacer />
 
@@ -63,10 +67,10 @@
             v-bind="props"
           >
             <v-avatar size="35" class="mr-2">
-              <img src="https://avatars.githubusercontent.com/u/9919?v=4" alt="Admin Profile" />
-            </v-avatar>
-            <span class="user-name">Admin</span>
-            <v-icon color="white" size="18" class="ml-1">mdi-chevron-down</v-icon>
+  <img :src="profileImg" alt="Admin Profile" />
+</v-avatar>
+<span class="user-name">Admin</span>
+<v-icon color="white" size="18" class="ml-1">mdi-chevron-down</v-icon>
           </v-btn>
         </template>
 
@@ -102,6 +106,8 @@
 <script setup>
 import { useRouter } from 'vue-router'
 import { computed } from 'vue'
+import logo from '../assets/ISMSlogo.png'
+import profileImg from '../assets/Profile.png'
 
 const router = useRouter()
 
@@ -238,5 +244,38 @@ const handleLogout = () => {
 
 :deep(.v-list-item--active .v-icon) {
   color: #0078d4 !important;
+}
+
+.brand-wrapper {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.brand-logo {
+  height: 50px;
+  width: auto;
+  object-fit: contain;
+  cursor: pointer;
+  margin-left: 8px; 
+}
+
+.brand-logo:hover {
+  opacity: 0.9;
+}
+.brand-title {
+  display: none; 
+}
+
+.brand-subtitle {
+  display: none; 
+}
+
+.v-avatar img {
+  width: 100%;         
+  height: 100%;        
+  object-fit: cover;   
+  border-radius: 50%;  
+  display: block;    
 }
 </style>
